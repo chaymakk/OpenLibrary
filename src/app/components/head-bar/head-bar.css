@@ -1,0 +1,14 @@
+.head-container{
+    display: flex;
+    justify-content: center;
+    padding: 15px;
+    background-color: #c0e991;
+    align-items: center;
+}
+
+h1{
+    text-shadow: 1px 1px 2px grey;
+    font-size: 40px;
+   
+}
+

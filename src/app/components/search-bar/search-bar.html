@@ -1,0 +1,11 @@
+<div class="search-container">
+  <div class="search">
+    <input
+      #bookTitle
+      type="text"
+      placeholder="Rechercher par titre"
+      (keyup.enter)="selectBook(bookTitle.value)"
+    />
+    <button (click)="selectBook(bookTitle.value)">Rechercher</button>
+  </div>
+</div>

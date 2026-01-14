@@ -1,0 +1,110 @@
+<style>
+  /* On définit le style directement ici pour être sûr qu'il soit lu */
+  .details-page {
+    padding: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* Le bloc jaune principal */
+  .movie-container {
+    display: flex;
+    flex-direction: row;
+    margin: 50px;
+    padding: 20px;
+    background-color: #ffdf9a; /* Ton jaune orangé */
+    border-radius: 10px;
+    justify-content: flex-start;
+    gap: 30px;
+  }
+
+  /* Style de l'image */
+  .book-cover {
+    width: 300px;
+    border-radius: 10px;
+    padding: 10px;
+    object-fit: cover;
+  }
+
+  /* Section texte à droite */
+  .details-content {
+    flex: 1;
+    font-size: x-large;
+    padding: 10px;
+  }
+
+  h1 {
+    margin-top: 0;
+    margin-bottom: 25px;
+  }
+
+  /* Structure pour aligner les labels et les textes */
+  .info-line {
+    display: flex;
+    margin-bottom: 15px;
+    align-items: flex-start;
+  }
+
+  /* Ton label de 220px */
+  label {
+    display: inline-block;
+    width: 220px;
+    min-width: 220px;
+    font-weight: bold;
+    color: black;
+  }
+
+  p {
+    text-align: justify;
+    margin: 0;
+  }
+
+  /* Style du bouton */
+  .back-btn {
+    font-size: 18px;
+    padding: 10px 20px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .back-btn:hover { background-color: #000; }
+</style>
+
+<div class="details-page">
+  <button class="back-btn" routerLink="/">← Retour à la liste</button>
+
+  @if (book) {
+    <div class="movie-container">
+      
+      <div class="image-box">
+        @if (book.covers && book.covers.length > 0) {
+          <img class="book-cover" [src]="'https://covers.openlibrary.org/b/id/' + book.covers[0] + '-L.jpg'" [alt]="book.title" />
+        }
+      </div>
+
+      <div class="details-content">
+        <h1>{{ book.title }}</h1>
+
+        <div class="info-line">
+          <label>Sous-titre :</label>
+          <span>{{ book.subtitle || 'N/A' }}</span>
+        </div>
+
+        <div class="info-line">
+          <label>Année d'édition :</label>
+          <span>{{ book.first_publish_date || book.publish_date || 'Inconnue' }}</span>
+        </div>
+
+        <div class="info-line">
+          <label>Description :</label><br>
+          <p>{{ getDescription() }}</p>
+        </div>
+      </div>
+
+    </div>
+  } @else {
+    <p>Chargement des données...</p>
+  }
+</div>

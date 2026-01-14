@@ -1,0 +1,26 @@
+<app-search-bar (searchResults)="updateLocalList($event)"></app-search-bar>
+
+<div class="bookList">
+  @for (book of bookList; track book.key) {
+    <div class="book-card" (click)="navigateToBook(book.key)">
+      
+      @if (book.cover_id) {
+        <img 
+          [src]="'https://covers.openlibrary.org/b/id/' + book.cover_id + '-M.jpg'" 
+          alt="{{book.title}}" 
+        />
+      } @else {
+        <div class="no-cover">
+          <p>Pas d'image</p>
+        </div>
+      }
+
+      <div class="book-details">
+        <h2>{{book.title}}</h2>
+        
+      </div>
+    </div>
+  } @empty {
+    <p>Aucun livre trouvé.</p>
+  }
+</div>
